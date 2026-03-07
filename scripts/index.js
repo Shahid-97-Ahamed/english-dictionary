@@ -1,9 +1,39 @@
+// Fetch data from the API and display it in the lesson container
 const loadDiv = () => {
     fetch("https://openapi.programming-hero.com/api/levels/all")
         .then(res => res.json())
         .then(json => {
             displayLessons(json.data)
         })
+}
+
+const loadLessonWords = (id) =>{
+    fetch(`https://openapi.programming-hero.com/api/level/${id}`)
+    .then(res => res.json())
+    .then(data => {
+        displayLessonWords(data.data)
+    })
+   
+} 
+
+const displayLessonWords = (words) => {
+    const lessonWordContainer = document.getElementById("lessonWord");
+    lessonWordContainer.innerHTML = "";
+    words.forEach(word => {
+        const wordDiv = document.createElement("div");
+        wordDiv.innerHTML = `   <div class="text-center bg-white  rounded-xl shadow-sm  py-12 px-6 space-y-4">
+        <h2 class="font-bold text-4xl">${word.word}</h2>
+        <p class="font-semibold">Meaning/ Pronunciation</p>
+        <div class="font-bold text-2xl bangla-font">"${word.meaning}/${word.pronunciation}"</div>
+        <div class="flex justify-between items-center">
+            <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80] "><i class="fa-solid fa-circle-info"></i></button>
+            <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]"><i class="fa-solid fa-volume-high"></i></button>
+        </div>
+       </div>`;
+        lessonWordContainer.appendChild(wordDiv);
+        // console.log(word)
+    })
+    // console.log(words)
 }
 
 const displayLessons = (lessons) => {
@@ -14,7 +44,7 @@ const displayLessons = (lessons) => {
         // Create and append lesson elements here
         const lessonDiv = document.createElement("div");
         lessonDiv.innerHTML = `
-        <button class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i>Lesson-${lesson.level_no}</button>
+        <button onclick="loadLessonWords(${lesson.level_no})" class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i>Lesson-${lesson.level_no}</button>
         `;
         lessonContainer.appendChild(lessonDiv);
     });
